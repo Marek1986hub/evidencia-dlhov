@@ -1,0 +1,18 @@
+EVIDENCIA DLHOV V2 – AKTUALIZÁCIA
+
+1. Otvor GitHub repozitár evidencia-dlhov.
+2. Zvoľ Upload files.
+3. Nahraj všetky súbory z tohto ZIP-u.
+4. GitHub sa opýta na prepísanie existujúcich súborov – potvrď Commit changes.
+5. Počkaj 1–3 minúty a znovu otvor svoju stránku.
+6. Ak sa stále zobrazuje stará verzia, v Safari daj obnoviť stránku alebo ju zavri a znova otvor.
+
+INŠTALÁCIA NA IPHONE
+1. Otvor v Safari:
+   https://marek1986hub.github.io/evidencia-dlhov/
+2. Stlač tlačidlo Zdieľať.
+3. Vyber Pridať na plochu.
+4. Názov nechaj Evidencia dlhov a potvrď Pridať.
+
+DÁTA
+Pred väčšou aktualizáciou odporúčam v aplikácii vytvoriť zálohu.

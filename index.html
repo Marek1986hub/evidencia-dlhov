@@ -9,110 +9,122 @@
   <meta name="apple-mobile-web-app-title" content="Evidencia dlhov">
   <title>Evidencia dlhov</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="icons/icon-180.png">
-  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" href="icon-192.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div id="app">
-    <header class="app-header">
-      <div>
-        <div class="eyebrow">SÚKROMNÁ EVIDENCIA</div>
-        <h1>Evidencia dlhov</h1>
-      </div>
-      <button id="settingsBtn" class="icon-btn" aria-label="Nastavenia">•••</button>
-    </header>
-
-    <main>
-      <section id="homeView">
-        <div class="hero-card">
-          <div class="hero-label">Celkovo mi dlžia</div>
-          <div id="totalAmount" class="hero-amount">0,00 €</div>
-          <div id="peopleSummary" class="hero-sub">0 osôb</div>
-        </div>
-
-        <div class="toolbar">
-          <input id="searchInput" type="search" placeholder="Hľadať osobu">
-          <label class="switchline">
-            <input id="activeOnly" type="checkbox">
-            <span>Len nevyrovnané</span>
-          </label>
-        </div>
-
-        <div id="peopleList" class="people-list"></div>
-      </section>
-
-      <section id="detailView" class="hidden">
-        <button id="backBtn" class="back-btn">‹ Späť</button>
-
-        <div class="person-hero">
-          <div>
-            <div class="person-kicker">DLŽNÍK</div>
-            <h2 id="detailName"></h2>
-          </div>
-          <div id="detailBalance" class="detail-balance">0,00 €</div>
-        </div>
-
-        <div class="stats-grid">
-          <div class="stat-card"><span>Navýšené</span><strong id="sumIncreases">0,00 €</strong></div>
-          <div class="stat-card"><span>Splatené</span><strong id="sumPayments">0,00 €</strong></div>
-        </div>
-
-        <div class="action-grid">
-          <button id="increaseAction" class="action-btn positive">+ Navýšiť dlh</button>
-          <button id="paymentAction" class="action-btn negative">− Pridať splátku</button>
-        </div>
-
-        <div class="section-head">
-          <h3>História</h3>
-          <button id="exportPersonBtn" class="text-btn">Export osoby</button>
-        </div>
-        <div id="transactionsList"></div>
-      </section>
-    </main>
-
-    <button id="fab" class="fab" aria-label="Pridať osobu">+</button>
-  </div>
-
-  <dialog id="personDialog">
-    <form method="dialog" class="dialog-card" id="personForm">
-      <h3>Pridať osobu</h3>
-      <input id="personName" required placeholder="Meno osoby">
-      <input id="personPhone" placeholder="Telefón (voliteľné)">
-      <input id="personNote" placeholder="Poznámka (voliteľné)">
-      <div class="dialog-actions">
-        <button value="cancel" class="secondary">Zrušiť</button>
-        <button id="savePersonBtn" value="default">Uložiť</button>
-      </div>
-    </form>
-  </dialog>
-
-  <dialog id="transactionDialog">
-    <form method="dialog" class="dialog-card" id="transactionForm">
-      <h3 id="transactionTitle">Pridať záznam</h3>
-      <input id="transactionAmount" inputmode="decimal" required placeholder="Suma v €">
-      <input id="transactionNote" placeholder="Poznámka">
-      <input id="transactionDate" type="date" required>
-      <div class="dialog-actions">
-        <button value="cancel" class="secondary">Zrušiť</button>
-        <button id="saveTransactionBtn" value="default">Uložiť</button>
-      </div>
-    </form>
-  </dialog>
-
-  <dialog id="settingsDialog">
-    <div class="dialog-card">
-      <h3>Nastavenia a dáta</h3>
-      <button id="backupBtn" class="menu-btn">Vytvoriť zálohu</button>
-      <label class="menu-btn file-label">Obnoviť zo zálohy
-        <input id="restoreInput" type="file" accept=".json,application/json">
-      </label>
-      <button id="themeBtn" class="menu-btn">Prepnúť vzhľad</button>
-      <button id="deleteAllBtn" class="menu-btn danger-text">Vymazať všetky dáta</button>
-      <button id="closeSettingsBtn" class="secondary">Zavrieť</button>
+<div id="app">
+  <header class="app-header">
+    <div>
+      <div class="eyebrow">SÚKROMNÁ EVIDENCIA</div>
+      <h1>Evidencia dlhov</h1>
     </div>
-  </dialog>
+    <button id="settingsBtn" class="icon-btn" aria-label="Nastavenia">•••</button>
+  </header>
 
-  <script src="app.js"></script>
+  <main>
+    <section id="homeView">
+      <div class="hero-card">
+        <div class="hero-label">Celkovo mi dlžia</div>
+        <div id="totalAmount" class="hero-amount">0,00 €</div>
+        <div id="peopleSummary" class="hero-sub">0 osôb</div>
+      </div>
+
+      <div class="toolbar">
+        <input id="searchInput" type="search" placeholder="Hľadať osobu">
+        <label class="switchline"><input id="activeOnly" type="checkbox"><span>Len nevyrovnané</span></label>
+      </div>
+      <div id="peopleList" class="people-list"></div>
+    </section>
+
+    <section id="detailView" class="hidden">
+      <button id="backBtn" class="back-btn">‹ Späť</button>
+
+      <div class="person-hero">
+        <div>
+          <div class="person-kicker">DLŽNÍK</div>
+          <h2 id="detailName"></h2>
+          <div id="detailMeta" class="person-meta"></div>
+        </div>
+        <div id="detailBalance" class="detail-balance">0,00 €</div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card"><span>Navýšené</span><strong id="sumIncreases">0,00 €</strong></div>
+        <div class="stat-card"><span>Splatené</span><strong id="sumPayments">0,00 €</strong></div>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-head"><span>Splatené z celku</span><strong id="progressText">0 %</strong></div>
+        <div class="progress-track"><div id="progressFill"></div></div>
+      </div>
+
+      <div class="action-grid">
+        <button id="increaseAction" class="action-btn positive">+ Navýšiť dlh</button>
+        <button id="paymentAction" class="action-btn negative">− Pridať splátku</button>
+      </div>
+
+      <div class="section-head">
+        <h3>História</h3>
+        <button id="personMenuBtn" class="text-btn">Možnosti</button>
+      </div>
+      <div id="transactionsList"></div>
+    </section>
+  </main>
+
+  <button id="fab" class="fab" aria-label="Pridať osobu">+</button>
+</div>
+
+<dialog id="personDialog">
+  <form method="dialog" class="dialog-card" id="personForm">
+    <h3 id="personDialogTitle">Pridať osobu</h3>
+    <input id="personName" required placeholder="Meno osoby">
+    <input id="personPhone" placeholder="Telefón (voliteľné)">
+    <input id="personNote" placeholder="Poznámka (voliteľné)">
+    <div class="dialog-actions">
+      <button value="cancel" class="secondary">Zrušiť</button>
+      <button id="savePersonBtn" value="default">Uložiť</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="transactionDialog">
+  <form method="dialog" class="dialog-card" id="transactionForm">
+    <h3 id="transactionTitle">Pridať záznam</h3>
+    <input id="transactionAmount" inputmode="decimal" required placeholder="Suma v €">
+    <input id="transactionNote" placeholder="Poznámka">
+    <input id="transactionDate" type="date" required>
+    <div class="dialog-actions">
+      <button value="cancel" class="secondary">Zrušiť</button>
+      <button id="saveTransactionBtn" value="default">Uložiť</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="personMenuDialog">
+  <div class="dialog-card">
+    <h3>Možnosti osoby</h3>
+    <button id="editPersonBtn" class="menu-btn">Upraviť osobu</button>
+    <button id="exportPersonBtn" class="menu-btn">Exportovať osobu do PDF</button>
+    <button id="deletePersonBtn" class="menu-btn danger-text">Zmazať osobu</button>
+    <button id="closePersonMenuBtn" class="secondary">Zavrieť</button>
+  </div>
+</dialog>
+
+<dialog id="settingsDialog">
+  <div class="dialog-card">
+    <h3>Nastavenia a dáta</h3>
+    <button id="backupBtn" class="menu-btn">Vytvoriť zálohu</button>
+    <label class="menu-btn file-label">Obnoviť zo zálohy
+      <input id="restoreInput" type="file" accept=".json,application/json">
+    </label>
+    <button id="themeBtn" class="menu-btn">Prepnúť vzhľad</button>
+    <button id="deleteAllBtn" class="menu-btn danger-text">Vymazať všetky dáta</button>
+    <button id="closeSettingsBtn" class="secondary">Zavrieť</button>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
 </body>
 </html>
