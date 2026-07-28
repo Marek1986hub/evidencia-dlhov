@@ -1,0 +1,29 @@
+EVIDENCIA DLHOV – NAHRATIE NA GITHUB PAGES CEZ IPHONE
+
+1. V aplikácii Súbory na iPhone rozbaľ tento ZIP.
+2. Otvor Safari a choď na github.com/Marek1986hub.
+3. Vytvor nový verejný repozitár s názvom: evidencia-dlhov
+4. V repozitári zvoľ Add file → Upload files.
+5. Nahraj VŠETKY súbory a priečinok icons z rozbaleného ZIP-u.
+   Dôležité: index.html musí byť priamo v hlavnom priečinku repozitára.
+6. Otvor Settings → Pages.
+7. V časti Build and deployment zvoľ:
+   Source: Deploy from a branch
+   Branch: main
+   Folder: / (root)
+   Potvrď Save.
+8. Po 1–3 minútach otvor:
+   https://marek1986hub.github.io/evidencia-dlhov/
+9. V Safari stlač Zdieľať → Pridať na plochu.
+
+OBNOVA STAREJ ZÁLOHY
+V aplikácii otvor menu ••• → Obnoviť zo zálohy a vyber pôvodný JSON súbor.
+Aplikácia podporuje aj starý formát zálohy z HTML verzie.
+
+EXPORT JEDNEJ OSOBY
+Otvor osobu → Export osoby. Zobrazí sa tlač/prehľad.
+Na iPhone v náhľade tlače roztiahni náhľad dvoma prstami a potom ho zdieľaj alebo ulož ako PDF.
+
+DÁTA
+Dáta sa ukladajú iba v prehliadači konkrétneho zariadenia.
+Pravidelne používaj Vytvoriť zálohu.
